@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Physics for Life</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+
+<!-- TOP HEADER -->
+<header class="header">
+    <div class="brand">
+        <div class="brand-icon">⚛</div>
+        <div>
+            <h1>PhysicsForLife</h1>
+            <p>Admin Portal & Tuition Management System</p>
+        </div>
+    </div>
+    <div class="header-right">
+        <span class="header-status">● System Online</span>
+    </div>
+</header>
+
+<!-- MAIN APPLICATION -->
+<main class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-title">
+            <span>MENU</span>
+        </div>
+
+        <button class="sidebar-item active" data-section="dashboard" onclick="showDashboard()">
+            <span class="sidebar-icon">⌂</span>
+            <span>Dashboard</span>
+        </button>
+
+        <button class="sidebar-item" data-section="users" onclick="switchTab('users', event)">
+            <span class="sidebar-icon">🛡️</span>
+            <span>User Management</span>
+        </button>
+
+        <button class="sidebar-item" data-section="institutes" onclick="navigateToSection('institutes', showInstitutes)">
+            <span class="sidebar-icon">▣</span>
+            <span>Institutes</span>
+        </button>
+
+        <button class="sidebar-item" data-section="curricula" onclick="navigateToSection('curricula', showCurricula)">
+            <span class="sidebar-icon">▤</span>
+            <span>Curricula</span>
+        </button>
+
+        <button class="sidebar-item" data-section="batches" onclick="navigateToSection('batches', showBatches)">
+            <span class="sidebar-icon">♙</span>
+            <span>Batches</span>
+        </button>
+
+        <button class="sidebar-item" data-section="materials" onclick="navigateToSection('materials', showMaterials)">
+            <span class="sidebar-icon">▧</span>
+            <span>Learning Materials</span>
+        </button>
+        <button class="sidebar-item" onclick="window.location.href='/quiz/quiz-manage.html'">
+            <span class="sidebar-icon">📝</span>
+            <span>Quizzes</span>
+        </button>
+
+        <button class="sidebar-item" onclick="window.location.href='/finance/finance-manage.html'">
+            <span class="sidebar-icon">💳</span>
+            <span>Finance</span>
+        </button>
+        <div class="sidebar-divider"></div>
+
+        <button class="sidebar-item" onclick="openEditProfileModal()">
+            <span class="sidebar-icon">👤</span>
+            <span>Edit My Profile</span>
+        </button>
+
+        <div style="padding: 10px 0;">
+            <button id="logoutBtn" style="width: 100%; background: linear-gradient(120deg, #e34f69, #c93654); color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <section class="main-content">
+
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboard-view">
+
+            <!-- WELCOME SECTION -->
+            <div class="welcome-section">
+                <div>
+                    <span class="welcome-label">ADMINISTRATION PORTAL</span>
+                    <h2 id="welcomeAdmin">Welcome, Administrator 👋</h2>
+                    <p>Manage registered users, system permissions, tuition institutes, curricula, batches, and learning resources from one centralized dashboard.</p>
+                </div>
+                <div class="physics-visual">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+                    <div class="atom">⚛</div>
+                </div>
+            </div>
+
+            <!-- ADMIN EDIT PROFILE CARD -->
+            <div id="editProfileCard" class="card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-top: 25px; display: none;">
+                <h3>Edit My Admin Profile</h3>
+                <div id="profileMessage" class="alert-banner" style="margin-top: 15px; margin-bottom: 15px;"></div>
+                <form id="editProfileForm" style="margin-top: 15px;">
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label for="editFullName">Full Name</label>
+                        <input type="text" id="editFullName" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label for="editEmail">Email Address</label>
+                        <input type="email" id="editEmail" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label for="currentPassword">Current Password (required if changing password)</label>
+                        <input type="password" id="currentPassword" placeholder="Enter current password">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label for="newPassword">New Password (optional)</label>
+                        <input type="password" id="newPassword" placeholder="Enter new password">
+                    </div>
+                    <button type="submit" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Save Changes</button>
+                    <button type="button" onclick="document.getElementById('editProfileCard').style.display='none'" style="padding: 10px 20px; background: #6c757d; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; margin-left: 10px;">Cancel</button>
+                </form>
+            </div>
+
+            <!-- TAB 1: USER MANAGEMENT SECTION -->
+            <div id="usersTab" class="admin-tab-content" style="display: none; margin-top: 25px;">
+                <div class="card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <h3>Registered Users & Status Control</h3>
+                    <table border="1" style="width: 100%; border-collapse: collapse; margin-top: 15px; text-align: left; font-size: 13px;">
+                        <thead>
+                        <tr style="background: #f8f9fa;">
+                            <th style="padding: 10px;">ID</th>
+                            <th style="padding: 10px;">Full Name</th>
+                            <th style="padding: 10px;">Email</th>
+                            <th style="padding: 10px;">Role</th>
+                            <th style="padding: 10px;">Status</th>
+                            <th style="padding: 10px;">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="adminUserTableBody">
+                        <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SYSTEM MANAGEMENT OVERVIEW CARDS -->
+            <div class="section-heading" style="margin-top: 35px;">
+                <div>
+                    <span>OVERVIEW</span>
+                    <h2>System Management</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-cards">
+                <div class="dashboard-card institute-stat" onclick="navigateToSection('institutes', showInstitutes)" style="cursor: pointer;">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-info">
+                        <span>Institutes</span>
+                        <strong>Manage</strong>
+                        <p>Tuition institutes</p>
+                    </div>
+                    <button>→</button>
+                </div>
+
+                <div class="dashboard-card curriculum-stat" onclick="navigateToSection('curricula', showCurricula)" style="cursor: pointer;">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <span>Curricula</span>
+                        <strong>Manage</strong>
+                        <p>Available curricula</p>
+                    </div>
+                    <button>→</button>
+                </div>
+
+                <div class="dashboard-card batch-stat" onclick="navigateToSection('batches', showBatches)" style="cursor: pointer;">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <span>Batches</span>
+                        <strong>Manage</strong>
+                        <p>Student batches</p>
+                    </div>
+                    <button>→</button>
+                </div>
+
+                <div class="dashboard-card material-stat" onclick="navigateToSection('materials', showMaterials)" style="cursor: pointer;">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-info">
+                        <span>Learning Materials</span>
+                        <strong>Manage</strong>
+                        <p>Study resources</p>
+                    </div>
+                    <button>→</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- DYNAMIC CONTENT CONTAINER -->
+        <div id="content" style="display: none;"></div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2026 PhysicsForLife. All rights reserved.</p>
+</footer>
+
+<!-- CORRECTED SCRIPT PATH (app.js is in static root) -->
+<script src="app.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const userRole = localStorage.getItem('userRole');
+        if (userRole !== 'ADMIN') {
+            alert('Unauthorized access. Admin privileges required.');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        const savedName = localStorage.getItem('userName');
+        const savedEmail = localStorage.getItem('userEmail');
+        if (savedName) document.getElementById('welcomeAdmin').textContent = `Welcome, ${savedName} 👋`;
+        if (savedName) document.getElementById('editFullName').value = savedName;
+        if (savedEmail) document.getElementById('editEmail').value = savedEmail;
+
+        if (typeof fetchUsersForAdmin === 'function') {
+            fetchUsersForAdmin();
+        }
+    });
+
+    function switchTab(tabName, event) {
+        if (event) event.preventDefault();
+
+        const dashView = document.getElementById("dashboard-view");
+        const content = document.getElementById("content");
+        const usersTab = document.getElementById("usersTab");
+
+        if (tabName === 'users') {
+            dashView.style.display = "block";
+            usersTab.style.display = "block";
+            if (content) content.style.display = "none";
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        } else {
+            usersTab.style.display = 'none';
+        }
+
+        document.querySelectorAll(".sidebar-item").forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.section === tabName
+            );
+        });
+    }
+
+    function openEditProfileModal() {
+        const card = document.getElementById('editProfileCard');
+        card.style.display = card.style.display === 'none' ? 'block' : 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const editProfileForm = document.getElementById('editProfileForm');
+    if (editProfileForm) {
+        editProfileForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const userId = localStorage.getItem('userId');
+            const messageElement = document.getElementById('profileMessage');
+            messageElement.style.display = 'none';
+
+            try {
+                const updatedPayload = {
+                    fullName: document.getElementById('editFullName').value,
+                    email: document.getElementById('editEmail').value,
+                    currentPassword: document.getElementById('currentPassword').value,
+                    newPassword: document.getElementById('newPassword').value
+                };
+
+                const updateRes = await fetch(`http://localhost:8081/api/users/${userId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updatedPayload)
+                });
+
+                if (updateRes.ok) {
+                    const updatedUser = await updateRes.json();
+                    localStorage.setItem('userName', updatedUser.fullName);
+                    localStorage.setItem('userEmail', updatedUser.email);
+                    messageElement.className = 'alert-banner alert-success';
+                    messageElement.textContent = 'Profile updated successfully! Reloading...';
+                    messageElement.style.display = 'block';
+                    setTimeout(() => { location.reload(); }, 1200);
+                } else {
+                    const errText = await updateRes.text();
+                    let errMsg = 'Failed to update profile.';
+                    try {
+                        const errJson = JSON.parse(errText);
+                        errMsg = errJson.error || errMsg;
+                    } catch(e) {
+                        if (errText) errMsg = errText;
+                    }
+                    messageElement.className = 'alert-banner alert-error';
+                    messageElement.textContent = errMsg;
+                    messageElement.style.display = 'block';
+                }
+            } catch (err) {
+                console.error('Error updating profile:', err);
+                messageElement.className = 'alert-banner alert-error';
+                messageElement.textContent = 'An error occurred while updating profile.';
+                messageElement.style.display = 'block';
+            }
+        });
+    }
+</script>
+</body>
+</html>

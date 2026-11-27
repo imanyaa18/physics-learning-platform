@@ -1,0 +1,70 @@
+package com.se2012.physicsforlife.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "batches")
+public class CourseBatch {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "batch_id")
+    private Integer batchId;
+
+    @Column(name = "batch_name", nullable = false)
+    private String batchName;
+
+    @Column(name = "batch_year", nullable = false)
+    private Integer batchYear;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "syllabus_type")
+    private SyllabusType syllabusType;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "exam_level")
+    private ExamLevel examLevel;
+
+    @Column(name = "monthly_fee", nullable = false, precision = 10, scale = 2)
+    private BigDecimal monthlyFee;
+
+    @Column(name = "is_active", nullable = false)
+    private Boolean isActive = true;
+
+    @ManyToOne
+    @JoinColumn(name = "institute_id", nullable = false)
+    private Institute institute;
+
+    @ManyToOne
+    @JoinColumn(name = "curriculum_id", nullable = false)
+    private Curriculum curriculum;
+
+    // Getters and Setters
+    public Integer getBatchId() { return batchId; }
+    public void setBatchId(Integer batchId) { this.batchId = batchId; }
+
+    public String getBatchName() { return batchName; }
+    public void setBatchName(String batchName) { this.batchName = batchName; }
+
+    public Integer getBatchYear() { return batchYear; }
+    public void setBatchYear(Integer batchYear) { this.batchYear = batchYear; }
+
+    public SyllabusType getSyllabusType() { return syllabusType; }
+    public void setSyllabusType(SyllabusType syllabusType) { this.syllabusType = syllabusType; }
+
+    public ExamLevel getExamLevel() { return examLevel; }
+    public void setExamLevel(ExamLevel examLevel) { this.examLevel = examLevel; }
+
+    public BigDecimal getMonthlyFee() { return monthlyFee; }
+    public void setMonthlyFee(BigDecimal monthlyFee) { this.monthlyFee = monthlyFee; }
+
+    public Boolean getActive() { return isActive; }
+    public void setActive(Boolean active) { isActive = active; }
+
+    public Institute getInstitute() { return institute; }
+    public void setInstitute(Institute institute) { this.institute = institute; }
+
+    public Curriculum getCurriculum() { return curriculum; }
+    public void setCurriculum(Curriculum curriculum) { this.curriculum = curriculum; }
+}
